@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Born Bright — Kids & Family</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FAF7F2;
+      --cream2:   #F3EDE3;
+      --cream3:   #EAE0D2;
+      --sand:     #D6CBB8;
+      --warm:     #C4B8A4;
+      --yellow:   #F0D060;
+      --yellow-d: #D4B030;
+      --yellow-l: #FBF5D8;
+      --sage:     #8FAF8A;
+      --sage-l:   #D8EDD5;
+      --rose:     #D4907A;
+      --rose-l:   #F5E4DC;
+      --sky:      #90B4C8;
+      --sky-l:    #DCEBf4;
+      --text:     #2A2420;
+      --text-mid: #6E6560;
+      --text-soft:#A8A098;
+      --border:   #E4DDD2;
+      --white:    #FFFFFF;
+      --shadow-sm: 0 2px 12px rgba(42,36,32,0.07);
+      --shadow-md: 0 8px 32px rgba(42,36,32,0.10);
+      --shadow-lg: 0 20px 60px rgba(42,36,32,0.13);
+      --r:        10px;
+      --r-lg:     18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', Georgia, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--text);
+      color: rgba(255,255,255,0.82);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar strong { color: var(--yellow); font-weight: 700; }
+    .topbar-sep { opacity: 0.3; }
+
+    /* ── NAV ── */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 68px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .nav-a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-a:hover { color: var(--text); background: var(--cream2); }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .logo span { color: var(--yellow-d); }
+
+    .nav-icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+      color: var(--text-mid);
+      background: transparent;
+      position: relative;
+    }
+
+    .nav-icon-btn:hover { background: var(--cream2); color: var(--text); }
+
+    .nav-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .cart-count {
+      position: absolute;
+      top: 4px; right: 4px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.52rem;
+      font-weight: 700;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .nav-shop-btn {
+      background: var(--text);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--r);
+      transition: background 0.15s, transform 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-shop-btn:hover { background: var(--yellow-d); color: var(--text); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 100px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 1.5rem; }
+      .hero-visual-wrap { display: none; }
+    }
+
+    .hero-content { padding: 4rem 0; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--sage);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--yellow-d);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-top: 1.5rem;
+      max-width: 440px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-fill {
+      background: var(--text);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--r);
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.2px;
+      display: inline-block;
+    }
+
+    .btn-fill:hover { background: var(--yellow-d); color: var(--text); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .btn-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .btn-text:hover { color: var(--text); border-color: var(--text); }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proof-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .proof-label { font-size: 0.76rem; color: var(--text-soft); font-weight: 500; margin-top: 0.1rem; }
+    .proof-sep { width: 1px; height: 36px; background: var(--border); }
+
+    /* Hero visual */
+    .hero-visual-wrap {
+      position: relative;
+      height: calc(100vh - 100px);
+      min-height: 500px;
+      max-height: 760px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.85rem;
+      width: 100%;
+      height: 520px;
+    }
+
+    .photo-block {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.1rem;
+    }
+
+    .photo-block:nth-child(1) {
+      background: linear-gradient(160deg, #F0D86A22 0%, #EAE0D2 100%);
+      grid-row: 1 / 3;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-block:nth-child(2) { background: linear-gradient(160deg, #D8EDD5 0%, #C8E0C4 100%); }
+    .photo-block:nth-child(3) { background: linear-gradient(160deg, #F5E4DC 0%, #E8CCC0 100%); }
+
+    .photo-inner-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .clothing-svg {
+      opacity: 0.55;
+    }
+
+    .photo-caption {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      padding: 0.45rem 0.85rem;
+      border-radius: 50px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-float-card {
+      position: absolute;
+      bottom: 1.5rem;
+      left: -1.5rem;
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 210px;
+    }
+
+    .float-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .float-text strong { font-size: 0.85rem; font-weight: 700; display: block; }
+    .float-text span { font-size: 0.72rem; color: var(--text-mid); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    @media (max-width: 640px) { .trust-inner { grid-template-columns: 1fr 1fr; } }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .trust-item:last-child { border-right: none; }
+    .trust-item:first-child { padding-left: 0; }
+
+    .t-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .t-icon svg { width: 18px; height: 18px; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+    .t-icon.yellow { background: var(--yellow-l); color: var(--yellow-d); }
+    .t-icon.sage   { background: var(--sage-l); color: var(--sage); }
+    .t-icon.rose   { background: var(--rose-l); color: var(--rose); }
+    .t-icon.sky    { background: var(--sky-l); color: var(--sky); }
+
+    .t-icon.yellow svg { stroke: var(--yellow-d); }
+    .t-icon.sage svg   { stroke: var(--sage); }
+    .t-icon.rose svg   { stroke: var(--rose); }
+    .t-icon.sky svg    { stroke: var(--sky); }
+
+    .t-text strong { font-size: 0.84rem; font-weight: 700; display: block; }
+    .t-text span   { font-size: 0.74rem; color: var(--text-mid); font-weight: 400; }
+
+    /* ── SHARED ── */
+    .section { padding: 5rem 2.5rem; }
+    .max-w   { max-width: 1280px; margin: 0 auto; }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .sec-title em { font-style: italic; color: var(--yellow-d); }
+
+    .sec-all-btn {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      border: 1.5px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .sec-all-btn:hover { border-color: var(--text); color: var(--text); background: var(--cream2); }
+
+    /* ── BRAND QUOTE ── */
+    .brand-quote {
+      background: var(--cream2);
+      padding: 4rem 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--text);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .brand-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 1.25rem;
+    }
+
+    /* ── CATEGORY TILES ── */
+    #kategorien { background: var(--white); }
+
+    .cat-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 260px 200px;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 768px) { .cat-layout { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } }
+
+    .cat-tile {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cat-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .cat-tile.wide { grid-column: 1 / 3; }
+
+    .cat-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+
+    .cat-tile:hover .cat-bg { transform: scale(1.04); }
+
+    .cat-tile-1 .cat-bg { background: linear-gradient(145deg, var(--yellow-l) 0%, #F5E898 100%); }
+    .cat-tile-2 .cat-bg { background: linear-gradient(145deg, var(--sage-l) 0%, #B8D8B5 100%); }
+    .cat-tile-3 .cat-bg { background: linear-gradient(145deg, var(--rose-l) 0%, #EBC8BC 100%); }
+    .cat-tile-4 .cat-bg { background: linear-gradient(145deg, var(--sky-l) 0%, #BCDAEC 100%); }
+    .cat-tile-5 .cat-bg { background: linear-gradient(145deg, var(--cream3) 0%, var(--sand) 100%); }
+
+    .cat-label {
+      position: relative;
+      z-index: 1;
+      padding: 1.25rem 1.5rem;
+      width: 100%;
+      background: linear-gradient(to top, rgba(42,36,32,0.55) 0%, transparent 100%);
+    }
+
+    .cat-label h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .cat-label span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.78);
+      font-weight: 400;
+      margin-top: 0.1rem;
+      display: block;
+    }
+
+    .cat-svg-wrap {
+      padding: 1.5rem;
+      opacity: 0.5;
+    }
+
+    .cat-svg-wrap svg { width: 70px; height: 70px; }
+
+    /* ── PRODUCTS ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) { .product-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
+
+    .prod-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .prod-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .prod-card:hover .prod-action { opacity: 1; transform: translateY(0); }
+
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-img-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.3s;
+    }
+
+    .prod-card:hover .prod-img-bg { transform: scale(1.04); }
+
+    .prod-card:nth-child(1) .prod-img-bg { background: linear-gradient(160deg, #F9F2D4 0%, #F3E8A8 100%); }
+    .prod-card:nth-child(2) .prod-img-bg { background: linear-gradient(160deg, #EBF5EA 0%, #C8DEC4 100%); }
+    .prod-card:nth-child(3) .prod-img-bg { background: linear-gradient(160deg, #F4EAE6 0%, #E4C8BC 100%); }
+    .prod-card:nth-child(4) .prod-img-bg { background: linear-gradient(160deg, #E8F2F8 0%, #C0D8E8 100%); }
+    .prod-card:nth-child(5) .prod-img-bg { background: linear-gradient(160deg, #F9F2D4 0%, #D8EDD5 100%); }
+    .prod-card:nth-child(6) .prod-img-bg { background: linear-gradient(160deg, #F4EAE6 0%, #DCEBf4 100%); }
+
+    .prod-clothing-icon {
+      position: relative;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .prod-clothing-icon svg {
+      width: 80px;
+      height: 80px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .prod-badges {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      border-radius: 50px;
+      line-height: 1.4;
+    }
+
+    .b-new  { background: var(--text); color: var(--white); }
+    .b-eco  { background: var(--sage-l); color: #2a5228; }
+    .b-sale { background: var(--rose); color: var(--white); }
+
+    .prod-wish-btn {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 2;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prod-wish-btn:hover { background: var(--rose-l); transform: scale(1.1); }
+    .prod-wish-btn svg { width: 16px; height: 16px; stroke: var(--rose); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .prod-action {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      background: rgba(42,36,32,0.88);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-align: center;
+      padding: 0.85rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .prod-action:hover { background: var(--yellow-d); color: var(--text); }
+
+    .prod-info { padding: 1rem 1.1rem 1.25rem; }
+
+    .prod-swatches {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .swatch {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1.5px var(--border);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch:hover { transform: scale(1.2); }
+
+    .prod-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .prod-material { font-size: 0.74rem; color: var(--text-soft); margin-top: 0.2rem; font-weight: 400; }
+
+    .prod-stars {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+    }
+
+    .stars-row { display: flex; gap: 1px; }
+
+    .star {
+      width: 11px; height: 11px;
+      fill: var(--yellow-d);
+    }
+
+    .star.half { fill: url(#halfGrad); }
+    .star.empty { fill: var(--sand); }
+
+    .rating-n { font-size: 0.72rem; color: var(--text-soft); font-weight: 400; }
+
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.85rem;
+    }
+
+    .prod-price { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .prod-old   { font-size: 0.78rem; color: var(--text-soft); text-decoration: line-through; margin-left: 0.35rem; }
+
+    .cart-btn {
+      background: var(--yellow);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      transition: background 0.15s, transform 0.15s;
+      letter-spacing: 0.1px;
+    }
+
+    .cart-btn:hover { background: var(--yellow-d); transform: scale(1.03); }
+
+    /* ── STORY SECTION ── */
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 480px;
+    }
+
+    @media (max-width: 768px) { .story { grid-template-columns: 1fr; } .story-img { min-height: 300px; } }
+
+    .story-img {
+      background: linear-gradient(145deg, var(--cream3) 0%, var(--sand) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-img-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      opacity: 0.5;
+    }
+
+    .story-img-inner svg { width: 90px; height: 90px; stroke: var(--text); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .story-img-badge {
+      position: absolute;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 0.9rem 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .story-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--yellow-d);
+      line-height: 1;
+    }
+
+    .story-badge-txt { font-size: 0.72rem; color: var(--text-mid); font-weight: 500; margin-top: 0.2rem; }
+
+    .story-content {
+      background: var(--cream2);
+      padding: 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-content h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .story-content h2 em { font-style: italic; color: var(--yellow-d); }
+
+    .story-content p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-top: 1.1rem;
+      font-weight: 400;
+    }
+
+    .story-content p + p { margin-top: 0.85rem; }
+
+    .story-cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── PARTNERLOOK ── */
+    #partnerlook { background: var(--cream2); }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) { .partner-grid { grid-template-columns: 1fr; } }
+
+    .partner-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .partner-img {
+      height: 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .partner-card:nth-child(1) .partner-img { background: linear-gradient(145deg, #F9F2D4 0%, #EDDC8C 100%); }
+    .partner-card:nth-child(2) .partner-img { background: linear-gradient(145deg, #EBF5EA 0%, #C0D8BC 100%); }
+    .partner-card:nth-child(3) .partner-img { background: linear-gradient(145deg, #F4EAE6 0%, #E0C0B0 100%); }
+
+    .partner-img-inner {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-end;
+      opacity: 0.45;
+    }
+
+    .partner-img-inner svg { stroke: var(--text); fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+    .partner-save-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: var(--yellow);
+      color: var(--text);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+    }
+
+    .partner-info { padding: 1.25rem 1.25rem 1.5rem; }
+
+    .partner-size-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .size-chip {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      background: var(--cream2);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+    }
+
+    .partner-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .partner-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.55; margin-top: 0.35rem; }
+
+    .partner-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .partner-price { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+    .partner-old   { font-size: 0.78rem; color: var(--text-soft); text-decoration: line-through; margin-left: 0.3rem; }
+
+    .partner-btn {
+      background: var(--sage-l);
+      color: #2a5228;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .partner-btn:hover { background: var(--sage); color: var(--white); transform: translateY(-1px); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--white); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    .testi-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.75rem;
+    }
+
+    .testi-stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+
+    .testi-stars svg { width: 14px; height: 14px; fill: var(--yellow-d); }
+
+    .testi-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .testi-author {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testi-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .av-1 { background: var(--yellow-d); }
+    .av-2 { background: var(--sage); }
+    .av-3 { background: var(--rose); }
+
+    .testi-name { font-size: 0.84rem; font-weight: 700; }
+    .testi-meta { font-size: 0.72rem; color: var(--text-soft); margin-top: 0.1rem; }
+
+    /* ── NACHHALTIGKEIT ── */
+    #nachhaltigkeit { background: var(--cream2); }
+
+    .sustain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .sustain-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .sustain-left h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.2; }
+    .sustain-left h2 em { font-style: italic; color: var(--sage); }
+
+    .sustain-left > p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.75; margin-top: 1rem; }
+
+    .sustain-points { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.75rem; }
+
+    .s-point {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-left: 3.5px solid var(--sage);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+
+    .s-icon-wrap {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--sage-l);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s-icon-wrap svg { width: 16px; height: 16px; stroke: var(--sage); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .s-point h4 { font-size: 0.86rem; font-weight: 700; }
+    .s-point p  { font-size: 0.8rem; color: var(--text-mid); margin-top: 0.15rem; line-height: 1.55; }
+
+    .sustain-right {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .eco-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .eco-stat {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .eco-stat:last-child { border-right: none; }
+
+    .eco-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .eco-lbl { font-size: 0.72rem; color: var(--text-mid); margin-top: 0.25rem; font-weight: 500; }
+
+    .sustain-right h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .sustain-right > p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.65; }
+
+    .eco-cta-btn {
+      margin-top: 1.5rem;
+      display: inline-block;
+      background: var(--sage-l);
+      color: #2a5228;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--r);
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .eco-cta-btn:hover { background: var(--sage); color: var(--white); transform: translateY(-1px); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--text);
+      padding: 4.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .newsletter-inner { max-width: 500px; margin: 0 auto; }
+
+    .newsletter h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .newsletter h2 em { font-style: italic; color: var(--yellow); }
+
+    .newsletter p { font-size: 0.9rem; color: rgba(255,255,255,0.55); margin-top: 0.6rem; line-height: 1.6; }
+
+    .nl-form {
+      display: flex;
+      margin-top: 2rem;
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nl-input {
+      flex: 1;
+      padding: 0.9rem 1.25rem;
+      border: none;
+      background: #1e1c18;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .nl-input::placeholder { color: #555; }
+
+    .nl-btn {
+      background: var(--yellow);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.9rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .nl-btn:hover { background: var(--yellow-d); }
+
+    .nl-note { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 0.75rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1714;
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid #2e2a26;
+    }
+
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-logo span { color: var(--yellow); }
+
+    .footer-desc { font-size: 0.84rem; color: #665e58; line-height: 1.7; max-width: 240px; }
+
+    .footer-certs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.1rem; }
+
+    .cert-chip {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+      background: #2a2622;
+      color: #665e58;
+      border: 1px solid #302c28;
+    }
+
+    .footer-col h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #504844;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.86rem;
+      color: #7a7068;
+      margin-bottom: 0.6rem;
+      transition: color 0.15s;
+    }
+
+    .footer-col a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 2rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p { font-size: 0.76rem; color: #403c38; }
+
+    .social-row { display: flex; gap: 0.5rem; }
+
+    .social-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #665e58;
+      background: #2a2622;
+      padding: 0.4rem 0.85rem;
+      border-radius: 50px;
+      transition: color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+
+    .social-chip:hover { color: var(--text); background: var(--yellow); }
+  </style>
+
+  <!-- SVG defs for half-star gradient -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="halfGrad">
+        <stop offset="50%" stop-color="#D4B030"/>
+        <stop offset="50%" stop-color="#D6CBB8"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Gratis Versand ab <strong>60&nbsp;€</strong></span>
+  <span class="topbar-sep">|</span>
+  <span>30 Tage kostenlose Rückgabe</span>
+  <span class="topbar-sep">|</span>
+  <span><strong>100&nbsp;%</strong> nachhaltig produziert</span>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav>
+    <div class="nav-left">
+      <a href="#kollektion" class="nav-a">Kollektion</a>
+      <a href="#partnerlook" class="nav-a">Partnerlook</a>
+      <a href="#kategorien" class="nav-a">Kategorien</a>
+      <a href="#nachhaltigkeit" class="nav-a">Eco</a>
+    </div>
+
+    <a href="#" class="logo">Born <span>Bright</span></a>
+
+    <div class="nav-right">
+      <button class="nav-icon-btn" title="Suche">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav-icon-btn" title="Wunschliste">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="nav-icon-btn" id="cart-btn" title="Warenkorb">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <a href="#kollektion" class="nav-shop-btn">Jetzt shoppen</a>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div style="background: var(--cream); border-bottom: 1px solid var(--border);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">SS 2026 &mdash; Neue Kollektion</div>
+      <h1>
+        Style für Kids,<br />
+        der <em>wächst</em><br />
+        wie sie.
+      </h1>
+      <p class="hero-desc">
+        Nachhaltige Streetwear für Kinder von 2 bis 14 Jahren – aus Bio-Baumwolle, fair produziert und so gestaltet, dass Kinder sich darin wohlfühlen und trotzdem cool aussehen.
+      </p>
+      <div class="hero-actions">
+        <a href="#kollektion" class="btn-fill">Kollektion entdecken</a>
+        <a href="#partnerlook" class="btn-text">Partnerlook ansehen &rarr;</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item">
+          <span class="proof-num">3.800+</span>
+          <span class="proof-label">zufriedene Familien</span>
+        </div>
+        <div class="proof-sep"></div>
+        <div class="proof-item">
+          <span class="proof-num">4,9 / 5</span>
+          <span class="proof-label">Kundenbewertung</span>
+        </div>
+        <div class="proof-sep"></div>
+        <div class="proof-item">
+          <span class="proof-num">GOTS</span>
+          <span class="proof-label">zertifiziert</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual-wrap">
+      <div class="hero-photo-grid">
+        <div class="photo-block">
+          <div class="photo-inner-icon">
+            <svg class="clothing-svg" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#2A2420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 15 L15 35 L28 40 L28 82 L72 82 L72 40 L85 35 L70 15 L60 22 Q50 18 40 22 Z"/>
+              <path d="M40 22 Q50 30 60 22"/>
+            </svg>
+            <span class="photo-caption">Neue Sweater-Kollektion</span>
+          </div>
+        </div>
+        <div class="photo-block">
+          <svg class="clothing-svg" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#2A2420" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="30" cy="22" rx="18" ry="16"/>
+            <path d="M12 22 Q12 45 30 48 Q48 45 48 22"/>
+          </svg>
+          <span class="photo-caption">Beanie "Dew"</span>
+        </div>
+        <div class="photo-block">
+          <svg class="clothing-svg" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#2A2420" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8 L8 22 L18 26 L18 52 L42 52 L42 26 L52 22 L42 8 L36 14 Q30 11 24 14 Z"/>
+            <path d="M24 14 Q30 20 36 14"/>
+          </svg>
+          <span class="photo-caption">Tee "Solar"</span>
+        </div>
+      </div>
+      <div class="hero-float-card">
+        <div class="float-dot"></div>
+        <div class="float-text">
+          <strong>Jetzt neu: Partnerlook</strong>
+          <span>Matching Sets ab 36,99&nbsp;&euro;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="t-icon yellow">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="t-text">
+        <strong>Gratis Versand</strong>
+        <span>Ab 60&nbsp;&euro; Bestellwert</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon rose">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </div>
+      <div class="t-text">
+        <strong>30&nbsp;Tage Rückgabe</strong>
+        <span>Kostenlos &amp; unkompliziert</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon sage">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="t-text">
+        <strong>Bio-Materialien</strong>
+        <span>GOTS-zertifiziert</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon sky">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="t-text">
+        <strong>Persönliche Beratung</strong>
+        <span>Mo&ndash;Fr, 9&ndash;18&nbsp;Uhr</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND QUOTE -->
+<div class="brand-quote">
+  <blockquote>
+    &ldquo;Kinder wachsen schnell &ndash; ihre Kleidung soll dabei nicht die Erde belasten. Born Bright steht für Mode, die gut aussieht und sich noch besser anfühlt.&rdquo;
+  </blockquote>
+  <cite>Born Bright &mdash; Gegründet von Eltern für Familien</cite>
+</div>
+
+<!-- KATEGORIEN -->
+<section class="section" id="kategorien">
+  <div class="max-w">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Entdecken</div>
+        <div class="sec-title">Shop by Kategorie</div>
+      </div>
+    </div>
+    <div class="cat-layout">
+      <a href="#" class="cat-tile cat-tile-1 wide">
+        <div class="cat-bg">
+          <div class="cat-svg-wrap">
+            <svg viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 12 L10 28 L22 33 L22 66 L58 66 L58 33 L70 28 L56 12 L48 18 Q40 14 32 18 Z"/>
+              <path d="M32 18 Q40 24 48 18"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-label"><h3>T-Shirts &amp; Tops</h3><span>Bio-Baumwolle &middot; Gr. 92&ndash;176</span></div>
+      </a>
+      <a href="#" class="cat-tile cat-tile-2">
+        <div class="cat-bg">
+          <div class="cat-svg-wrap">
+            <svg viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10 L6 30 L20 36 L20 70 L60 70 L60 36 L74 30 L60 10 L52 18 Q40 13 28 18 Z"/>
+              <path d="M28 18 Q40 26 52 18"/>
+              <path d="M20 36 L60 36"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-label"><h3>Sweater</h3><span>Oversized &amp; Cozy</span></div>
+      </a>
+      <a href="#" class="cat-tile cat-tile-3">
+        <div class="cat-bg">
+          <div class="cat-svg-wrap">
+            <svg viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="40" cy="30" rx="24" ry="22"/>
+              <path d="M16 30 Q16 60 40 63 Q64 60 64 30"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-label"><h3>Beanies</h3><span>Recycelte Wolle</span></div>
+      </a>
+      <a href="#" class="cat-tile cat-tile-4">
+        <div class="cat-bg">
+          <div class="cat-svg-wrap">
+            <svg viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 L8 30 L22 36 L22 70 L58 70 L58 36 L72 30 L58 10 L50 18 Q40 14 30 18 Z"/>
+              <path d="M30 18 Q40 24 50 18"/>
+              <path d="M22 36 L58 36"/>
+              <path d="M22 10 L22 36"/>
+              <path d="M8 30 L22 36"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-label"><h3>Hoodies</h3><span>French Terry Bio</span></div>
+      </a>
+      <a href="#partnerlook" class="cat-tile cat-tile-5">
+        <div class="cat-bg">
+          <div class="cat-svg-wrap" style="display:flex; gap: 0.5rem;">
+            <svg width="40" height="40" viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 12 L10 28 L22 33 L22 66 L58 66 L58 33 L70 28 L56 12 L48 18 Q40 14 32 18 Z"/>
+            </svg>
+            <svg width="28" height="28" viewBox="0 0 80 80" fill="none" stroke="#2A2420" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 12 L10 28 L22 33 L22 66 L58 66 L58 33 L70 28 L56 12 L48 18 Q40 14 32 18 Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cat-label"><h3>Partnerlook</h3><span>Matching Sets</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- KOLLEKTION -->
+<section class="section" id="kollektion" style="background: var(--white);">
+  <div class="max-w">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">SS 2026 &mdash; New In</div>
+        <div class="sec-title">Neue <em>Kollektion</em></div>
+      </div>
+      <a href="#" class="sec-all-btn">Alle Produkte ansehen</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-clothing-icon">
+            <svg viewBox="0 0 100 100"><path d="M30 15 L15 35 L28 40 L28 82 L72 82 L72 40 L85 35 L70 15 L60 22 Q50 18 40 22 Z"/><path d="M40 22 Q50 30 60 22"/></svg>
+          </div>
+          <div class="prod-badges">
+            <span class="badge b-new">New In</span>
+            <span class="badge b-eco">Eco</span>
+          </div>
+          <button class="prod-wish-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="prod-action">In den Warenkorb</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#F0D060"></div>
+            <div class="swatch" style="background:#C8B8E0"></div>
+            <div class="swatch" style="background:#B8E0B5"></div>
+          </div>
+          <div class="prod-name">Oversized Tee &ldquo;Solar&rdquo;</div>
+          <div class="prod-material">Gr. 92&ndash;176 &middot; 100&nbsp;% Bio-Baumwolle</div>
+          <div class="prod-stars">
+            <div class="stars-row">
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+            </div>
+            <span class="rating-n">(128)</span>
+          </div>
+          <div class="prod-foot">
+            <div><span class="prod-price">29,99&nbsp;&euro;</span></div>
+            <button class="cart-btn">+ Warenkorb</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-clothing-icon">
+            <svg viewBox="0 0 100 100"><ellipse cx="50" cy="38" rx="30" ry="28"/><path d="M20 38 Q20 78 50 82 Q80 78 80 38"/></svg>
+          </div>
+          <div class="prod-badges">
+            <span class="badge b-eco">Bestseller</span>
+          </div>
+          <button class="prod-wish-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="prod-action">In den Warenkorb</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#C8B8E0"></div>
+            <div class="swatch" style="background:#F5C9AE"></div>
+            <div class="swatch" style="background:#2A2420"></div>
+          </div>
+          <div class="prod-name">Beanie &ldquo;Dew&rdquo;</div>
+          <div class="prod-material">One Size &middot; Recycelte Merinowolle</div>
+          <div class="prod-stars">
+            <div class="stars-row">
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+            </div>
+            <span class="rating-n">(94)</span>
+          </div>
+          <div class="prod-foot">
+            <div><span class="prod-price">18,99&nbsp;&euro;</span></div>
+            <button class="cart-btn">+ Warenkorb</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-clothing-icon">
+            <svg viewBox="0 0 100 100"><path d="M25 12 L8 34 L24 40 L24 84 L76 84 L76 40 L92 34 L75 12 L64 20 Q50 15 36 20 Z"/><path d="M36 20 Q50 28 64 20"/><path d="M24 40 L76 40"/></svg>
+          </div>
+          <div class="prod-badges">
+            <span class="badge b-new">New In</span>
+            <span class="badge b-eco">Eco</span>
+          </div>
+          <button class="prod-wish-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="prod-action">In den Warenkorb</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#F0D060"></div>
+            <div class="swatch" style="background:#B8D5EA"></div>
+            <div class="swatch" style="background:#F5C9AE"></div>
+          </div>
+          <div class="prod-name">Sweater &ldquo;Cloud&rdquo;</div>
+          <div class="prod-material">Gr. 92&ndash;176 &middot; GOTS Bio-Baumwolle</div>
+          <div class="prod-stars">
+            <div class="stars-row">
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star empty" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+            </div>
+            <span class="rating-n">(67)</span>
+          </div>
+          <div class="prod-foot">
+            <div><span class="prod-price">44,99&nbsp;&euro;</span></div>
+            <button class="cart-btn">+ Warenkorb</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-clothing-icon">
+            <svg viewBox="0 0 100 100"><path d="M30 15 L15 35 L28 40 L28 82 L72 82 L72 40 L85 35 L70 15 L60 22 Q50 18 40 22 Z"/><path d="M40 22 Q50 30 60 22"/></svg>
+          </div>
+          <div class="prod-badges">
+            <span class="badge b-sale">&minus;20&nbsp;%</span>
+          </div>
+          <button class="prod-wish-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="prod-action">In den Warenkorb</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-swatches">
+            <div class="swatch" style="background:#B8E0B5"></div>
+            <div class="swatch" style="background:#F0D060"></div>
+            <div class="swatch" style="background:#D4907A"></div>
+          </div>
+          <div class="prod-name">Tee &ldquo;Drift&rdquo;</div>
+          <div class="prod-material">Gr. 92&ndash;176 &middot; Bio-Baumwolle Slub</div>
+          <div class="prod-stars">
+            <div class="stars-row">
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+              <svg class="star" viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+            </div>
+            <span class="rating-n">(203)</span>
+          </div>
+          <div class="prod-foot">
+            <div>
+              <span class="prod-price">19,99&nbsp;&euro;</span>
+              <span class="prod-old">24,99&nbsp;&euro;</span>
+            </div>
+            <button class="cart-btn">+ Warenkorb</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STORY SECTION -->
+<div class="story">
+  <div class="story-img">
+    <div class="story-img-inner">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="35" r="18"/>
+        <path d="M30 90 Q30 65 60 60 Q90 65 90 90"/>
+        <circle cx="28" cy="45" r="12"/>
+        <path d="M8 90 Q8 70 28 65"/>
+        <circle cx="92" cy="45" r="12"/>
+        <path d="M112 90 Q112 70 92 65"/>
+      </svg>
+      <span style="font-size:0.8rem; color: #2A2420; font-weight:600; letter-spacing:1px; text-transform:uppercase;">Familie an erster Stelle</span>
+    </div>
+    <div class="story-img-badge">
+      <div class="story-badge-num">2022</div>
+      <div class="story-badge-txt">Gegründet von Eltern</div>
+    </div>
+  </div>
+  <div class="story-content">
+    <div class="sec-kicker">Unsere Geschichte</div>
+    <h2>Gegründet von<br /><em>Eltern für Familien</em></h2>
+    <p>Born Bright entstand aus einer einfachen Frustration: Wir wollten für unsere Kinder Kleidung kaufen, die sowohl gut aussieht als auch nachhaltig produziert ist – und fanden sie einfach nicht.</p>
+    <p>Also haben wir sie selbst gemacht. Seit 2022 designen wir Kids-Streetwear, die Kinder lieben und Eltern mit gutem Gewissen kaufen können. Bio-Materialien, faire Produktionsbedingungen und ein Stil, der mit den Kindern wächst.</p>
+    <div class="story-cta">
+      <a href="#" class="btn-fill">Über uns</a>
+      <a href="#nachhaltigkeit" class="btn-text">Unser Eco-Ansatz &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- PARTNERLOOK -->
+<section class="section" id="partnerlook">
+  <div class="max-w">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Eltern &amp; Kind</div>
+        <div class="sec-title">Partnerlook <em>Sets</em></div>
+      </div>
+      <a href="#" class="sec-all-btn">Alle Sets ansehen</a>
+    </div>
+    <div class="partner-grid">
+
+      <div class="partner-card">
+        <div class="partner-img">
+          <div class="partner-img-inner">
+            <svg width="65" height="65" viewBox="0 0 100 100"><path d="M25 12 L8 34 L24 40 L24 84 L76 84 L76 40 L92 34 L75 12 L64 20 Q50 15 36 20 Z"/><path d="M36 20 Q50 28 64 20"/></svg>
+            <svg width="45" height="45" viewBox="0 0 100 100"><path d="M25 12 L8 34 L24 40 L24 84 L76 84 L76 40 L92 34 L75 12 L64 20 Q50 15 36 20 Z"/><path d="M36 20 Q50 28 64 20"/></svg>
+          </div>
+          <span class="partner-save-tag">Set &ndash; spare 15&nbsp;%</span>
+        </div>
+        <div class="partner-info">
+          <div class="partner-size-row">
+            <span class="size-chip">Eltern XS&ndash;XL</span>
+            <span class="size-chip">Kids 92&ndash;176</span>
+          </div>
+          <div class="partner-name">Sweater Set &ldquo;Solar Duo&rdquo;</div>
+          <div class="partner-desc">Gleicher Crewneck-Schnitt aus Bio-Baumwolle für Elternteil und Kind &ndash; im perfekten Matching Look.</div>
+          <div class="partner-foot">
+            <div>
+              <span class="partner-price">74,99&nbsp;&euro;</span>
+              <span class="partner-old">88,00&nbsp;&euro;</span>
+            </div>
+            <button class="partner-btn">Set ansehen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-img">
+          <div class="partner-img-inner">
+            <svg width="65" height="65" viewBox="0 0 100 100"><path d="M30 15 L15 35 L28 40 L28 82 L72 82 L72 40 L85 35 L70 15 L60 22 Q50 18 40 22 Z"/><path d="M40 22 Q50 30 60 22"/></svg>
+            <svg width="45" height="45" viewBox="0 0 100 100"><path d="M30 15 L15 35 L28 40 L28 82 L72 82 L72 40 L85 35 L70 15 L60 22 Q50 18 40 22 Z"/><path d="M40 22 Q50 30 60 22"/></svg>
+          </div>
+          <span class="partner-save-tag">Set &ndash; spare 15&nbsp;%</span>
+        </div>
+        <div class="partner-info">
+          <div class="partner-size-row">
+            <span class="size-chip">Eltern XS&ndash;XL</span>
+            <span class="size-chip">Kids 92&ndash;176</span>
+          </div>
+          <div class="partner-name">Tee Set &ldquo;Twin Drop&rdquo;</div>
+          <div class="partner-desc">Identische Oversized Tees mit Matching-Print &ndash; für alle, die den Style in der Familie leben.</div>
+          <div class="partner-foot">
+            <div>
+              <span class="partner-price">49,99&nbsp;&euro;</span>
+              <span class="partner-old">58,00&nbsp;&euro;</span>
+            </div>
+            <button class="partner-btn">Set ansehen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-img">
+          <div class="partner-img-inner">
+            <svg width="65" height="65" viewBox="0 0 100 100"><ellipse cx="50" cy="38" rx="30" ry="28"/><path d="M20 38 Q20 78 50 82 Q80 78 80 38"/></svg>
+            <svg width="45" height="45" viewBox="0 0 100 100"><ellipse cx="50" cy="38" rx="30" ry="28"/><path d="M20 38 Q20 78 50 82 Q80 78 80 38"/></svg>
+          </div>
+          <span class="partner-save-tag">Set &ndash; spare 10&nbsp;%</span>
+        </div>
+        <div class="partner-info">
+          <div class="partner-size-row">
+            <span class="size-chip">Adult One Size</span>
+            <span class="size-chip">Kids One Size</span>
+          </div>
+          <div class="partner-name">Beanie Set &ldquo;Cloud Pair&rdquo;</div>
+          <div class="partner-desc">Zwei Beanies aus recycelter Merinowolle im gleichen Colorway &ndash; für Groß und Klein.</div>
+          <div class="partner-foot">
+            <div>
+              <span class="partner-price">36,99&nbsp;&euro;</span>
+              <span class="partner-old">41,00&nbsp;&euro;</span>
+            </div>
+            <button class="partner-btn">Set ansehen</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="max-w">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Was Familien sagen</div>
+        <div class="sec-title">Echte Stimmen,<br /><em>echte Familien</em></div>
+      </div>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+        </div>
+        <p class="testi-text">&ldquo;Endlich Kinderkleidung, die mein Sohn wirklich cool findet UND die ich mit gutem Gewissen kaufen kann. Die Qualität ist beeindruckend für den Preis.&rdquo;</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-1">S</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-meta">Mutter von 2 Kindern &middot; Hamburg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+        </div>
+        <p class="testi-text">&ldquo;Das Partnerlook-Set für mich und meine Tochter war ein absoluter Hit. Wir bekommen überall Komplimente. Nächste Bestellung ist schon in Planung!&rdquo;</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-2">L</div>
+          <div>
+            <div class="testi-name">Lena K.</div>
+            <div class="testi-meta">Mutter &middot; München</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+          <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 16,6 11,9.5 13,15 8,11.5 3,15 5,9.5 0,6 6,6"/></svg>
+        </div>
+        <p class="testi-text">&ldquo;Der Sweater hält nach 20 Wäschen noch genauso gut aus. Mein Sohn trägt ihn fast jeden Tag. Nachhaltig und haltbar &ndash; genau das, was ich gesucht habe.&rdquo;</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-3">T</div>
+          <div>
+            <div class="testi-name">Thomas R.</div>
+            <div class="testi-meta">Vater von 3 Kindern &middot; Berlin</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NACHHALTIGKEIT -->
+<section class="section" id="nachhaltigkeit">
+  <div class="max-w">
+    <div class="sustain-grid">
+      <div class="sustain-left">
+        <div class="sec-kicker">Unsere Verantwortung</div>
+        <h2>Mode, die unseren<br /><em>Kindern</em> eine Zukunft lässt</h2>
+        <p>Wir produzieren bewusst &ndash; weil wir glauben, dass die Kleidung, in der Kinder aufwachsen, nicht auf Kosten des Planeten entstehen sollte, auf dem sie aufwachsen.</p>
+        <div class="sustain-points">
+          <div class="s-point">
+            <div class="s-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>GOTS-zertifizierte Bio-Materialien</h4>
+              <p>Ausschließlich zertifizierte Bio-Baumwolle und recycelte Fasern &ndash; geprüft und transparent.</p>
+            </div>
+          </div>
+          <div class="s-point">
+            <div class="s-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Faire Arbeitsbedingungen</h4>
+              <p>Alle Produktionspartner werden nach Fair-Trade-Standards auditiert. Keine Kinderarbeit, faire Löhne.</p>
+            </div>
+          </div>
+          <div class="s-point">
+            <div class="s-icon-wrap">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
+            <div>
+              <h4>Take-Back-Programm</h4>
+              <p>Zu klein geworden? Einfach zurückschicken und 10&nbsp;% Rabatt auf die nächste Bestellung erhalten.</p>
+            </div>
+          </div>
+          <div class="s-point">
+            <div class="s-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div>
+              <h4>Plastikfreie Verpackung</h4>
+              <p>100&nbsp;% recycelbare oder kompostierbare Verpackung in der gesamten Lieferkette.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sustain-right">
+          <div class="eco-stats">
+            <div class="eco-stat">
+              <div class="eco-num">12K+</div>
+              <div class="eco-lbl">Bäume gepflanzt</div>
+            </div>
+            <div class="eco-stat">
+              <div class="eco-num">80&nbsp;%</div>
+              <div class="eco-lbl">Recycelte Fasern</div>
+            </div>
+            <div class="eco-stat">
+              <div class="eco-num">0</div>
+              <div class="eco-lbl">Plastikverpackung</div>
+            </div>
+          </div>
+          <h3>Jeder Kauf pflanzt einen Baum</h3>
+          <p>In Zusammenarbeit mit unserer NGO-Partnerschaft pflanzen wir für jede Bestellung einen Baum. Bisher haben wir gemeinsam mit unseren Kunden &uuml;ber 12.000 B&auml;ume gepflanzt &ndash; und z&auml;hlen weiter.</p>
+          <a href="#" class="eco-cta-btn">Unser Eco-Programm entdecken &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <h2><em>10&nbsp;%</em> auf deine<br />erste Bestellung</h2>
+    <p>Melde dich für unseren Newsletter an und verpasse keinen Drop mehr. Jederzeit abmeldbar.</p>
+    <form class="nl-form" onsubmit="handleNewsletter(event)">
+      <input class="nl-input" id="nl-email" type="email" placeholder="Deine E-Mail-Adresse" />
+      <button class="nl-btn" type="submit">Anmelden</button>
+    </form>
+    <p class="nl-note">Kein Spam. Datenschutz wird bei uns ernst genommen.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Born <span>Bright</span></div>
+      <p class="footer-desc">Nachhaltige Kids-Streetwear aus Bio-Materialien. Fair produziert. Designed f&uuml;r Familien, die Style und Verantwortung verbinden wollen.</p>
+      <div class="footer-certs">
+        <span class="cert-chip">GOTS zertifiziert</span>
+        <span class="cert-chip">Fair Trade</span>
+        <span class="cert-chip">CO&sub2; neutral</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">T-Shirts</a>
+      <a href="#">Sweater</a>
+      <a href="#">Hoodies</a>
+      <a href="#">Beanies</a>
+      <a href="#">Partnerlook</a>
+      <a href="#">Sale</a>
+    </div>
+    <div class="footer-col">
+      <h4>Born Bright</h4>
+      <a href="#">&Uuml;ber uns</a>
+      <a href="#">Nachhaltigkeit</a>
+      <a href="#">Take-Back</a>
+      <a href="#">Blog</a>
+      <a href="#">Presse</a>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <a href="#">Mein Konto</a>
+      <a href="#">Kontakt</a>
+      <a href="#">Versand</a>
+      <a href="#">R&uuml;ckgabe</a>
+      <a href="#">FAQ</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Born Bright &mdash; Alle Rechte vorbehalten</p>
+    <div class="social-row">
+      <span class="social-chip">Instagram</span>
+      <span class="social-chip">TikTok</span>
+      <span class="social-chip">Pinterest</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = document.querySelector(id);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navAs.forEach(a => a.style.fontWeight = '500');
+        const active = document.querySelector(`.nav-a[href="#${en.target.id}"]`);
+        if (active) active.style.fontWeight = '700';
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => io.observe(s));
+
+  // Cart counter
+  let count = 0;
+  const countEl = document.getElementById('cart-count');
+
+  function addToCart(btn) {
+    const orig = btn.textContent;
+    count++;
+    countEl.textContent = count;
+    btn.textContent = 'Hinzugefügt';
+    btn.style.background = 'var(--sage-l)';
+    btn.style.color = '#2a5228';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  }
+
+  document.querySelectorAll('.cart-btn').forEach(btn => btn.addEventListener('click', () => addToCart(btn)));
+  document.querySelectorAll('.prod-action').forEach(btn => btn.addEventListener('click', () => addToCart(btn)));
+
+  // Partner buttons
+  document.querySelectorAll('.partner-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const orig = btn.textContent;
+      btn.textContent = 'Hinzugefügt';
+      btn.style.background = 'var(--sage)';
+      btn.style.color = '#fff';
+      count++;
+      countEl.textContent = count;
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+    });
+  });
+
+  // Wishlist
+  document.querySelectorAll('.prod-wish-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const svg = btn.querySelector('svg path');
+      if (svg) {
+        const filled = btn.dataset.liked === '1';
+        svg.style.fill = filled ? 'none' : 'var(--rose)';
+        btn.dataset.liked = filled ? '0' : '1';
+      }
+    });
+  });
+
+  // Newsletter
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const input = document.getElementById('nl-email');
+    if (input && input.value.includes('@')) {
+      input.value = 'Erfolgreich angemeldet — Danke!';
+      input.style.color = '#8FAF8A';
+      input.disabled = true;
+      document.querySelector('.nl-btn').disabled = true;
+      document.querySelector('.nl-btn').style.opacity = '0.5';
+    }
+  }
+</script>
+</body>
+</html>
